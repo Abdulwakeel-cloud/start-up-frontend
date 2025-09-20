@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .navbar {
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #007bff;
+  }
+  
+  .nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .nav-menu li {
+    position: relative;
+    list-style: none;
+  }
+  
+  .nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-menu a:hover {
+    color: #007bff;
+  }
+  
+  /* Dropdown styles */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: -5px;
+    background: #fff;
+    min-width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    padding: 10px 0;
+    opacity: 0;
+    /* transform: translateY(10px); */
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 15px;
+    color: #333;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  
+  .dropdown-menu li a:hover {
+    background-color: #f8f9fa;
+    color: #007bff;
+  }
+  
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  
+  /* Responsive menu */
+  @media (max-width: 768px) {
+    .nav-menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      right: 20px;
+      top: 70px;
+      background-color: white;
+      width: 200px;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+  
+    .nav-menu.active {
+      display: flex;
+    }
+  
+    .hamburger {
+      display: block;
+    }
+  }
+  
