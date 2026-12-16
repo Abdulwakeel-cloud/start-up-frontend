@@ -125,12 +125,16 @@
      <div class="mapA">
          <div class="Contacts">
             <h1 class="com1">Leave a Comment</h1>
-            <form action="">
-                <input type="text" name="Name" id="" placeholder="Your Name">
-                <input type="email" name="Mail" id="" placeholder="Your Email">
-                <input type="text" name="Subject" id="" placeholder="Subject" class="form324">
-                <textarea name="Message" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
-                <button class="btn1">Leave Your Comment</button>
+            <form action="https://api.web3forms.com/submit" method="POST" class="web3forms-form">
+                <input type="hidden" name="access_key" value="b4d07ac1-a2ec-4201-bb53-3ca343e90aab">
+                <input type="hidden" name="subject" value="New contact message from StartUp">
+                <input type="hidden" name="from_name" value="StartUp Website">
+                <input type="checkbox" name="botcheck" class="web3forms-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="name" id="contact-name" placeholder="Your Name" autocomplete="name" required>
+                <input type="email" name="email" id="contact-email" placeholder="Your Email" autocomplete="email" required>
+                <input type="text" name="subject_detail" id="contact-subject" placeholder="Subject" class="form324" required>
+                <textarea name="message" id="contact-message" cols="30" rows="10" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn1">Leave Your Comment</button>
             </form>
         </div>
         <div class="map">

@@ -110,16 +110,20 @@
         </div>
     </div> 
     <div class="threeImg">
-        <form action="" class="form">
-            <input type="text" placeholder="Your Name">
-            <input type="email" name="email" id="" placeholder="Your Email">
-            <select name="Service" id="" aria-placeholder="Select A Service ">
-                <option value="">Select A Service</option>
-                <option value="">Service 1</option>
-                <option value="">Service 2</option>
-                <option value="">Service 3</option>
+        <form action="https://api.web3forms.com/submit" method="POST" class="form web3forms-form">
+            <input type="hidden" name="access_key" value="b4d07ac1-a2ec-4201-bb53-3ca343e90aab">
+            <input type="hidden" name="subject" value="New quote request from StartUp">
+            <input type="hidden" name="from_name" value="StartUp Website">
+            <input type="checkbox" name="botcheck" class="web3forms-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="text" name="name" placeholder="Your Name" autocomplete="name" required>
+            <input type="email" name="email" placeholder="Your Email" autocomplete="email" required>
+            <select name="service" required>
+                <option value="" selected disabled>Select A Service</option>
+                <option value="Service 1">Service 1</option>
+                <option value="Service 2">Service 2</option>
+                <option value="Service 3">Service 3</option>
             </select>
-            <textarea name="" id="" placeholder="Message"></textarea>
+            <textarea name="message" placeholder="Message" required></textarea>
             <button type="submit">Request A Quote</button>
         </form>
     </div>

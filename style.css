@@ -685,11 +685,11 @@ ol{
     background-color: #06A3DA;
 }
 .calls p{
-    font-size: 20px;
+    font-size: 18px;
     margin-bottom: 10px;
 }
 .calls h3{
-    font-size: 32px;
+    font-size: 25px;
     color: #06A3DA;
 }
 .mapA{
@@ -772,6 +772,24 @@ ol{
 .Contacts button:hover {
     color: #fff;
     background: #078bb9;
+}
+.web3forms-honeypot {
+    display: none !important;
+}
+.web3forms-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 14px;
+}
+.web3forms-status[data-state="success"] {
+    color: #167447;
+}
+.web3forms-status[data-state="error"] {
+    color: #b42318;
+}
+.web3forms-form button:disabled {
+    cursor: wait;
+    opacity: 0.7;
 }
 .map iframe {
     width: 100%;
@@ -2206,15 +2224,15 @@ height: 370px;
     }
 
     .calls i {
-        padding: 20px;
+        padding: 15px;
     }
 
     .calls p {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .calls h3 {
-        font-size: 20px;
+        font-size: 25px;
     }
     
     .call {

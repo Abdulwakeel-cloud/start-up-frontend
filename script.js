@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+
     document.querySelectorAll('.ads').forEach((logoStrip) => {
         const logos = Array.from(logoStrip.children)
             .filter((child) => child.tagName === 'IMG');
@@ -250,49 +252,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const contactForm = document.querySelector('.Contacts form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (event) => {
+    document.querySelectorAll('.web3forms-form').forEach((form) => {
+        const status = document.createElement('p');
+        status.className = 'web3forms-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        form.appendChild(status);
+
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
-            const fields = Array.from(contactForm.querySelectorAll('input, textarea'));
-            let isValid = true;
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            status.dataset.state = 'pending';
+            status.textContent = 'Sending your message...';
 
-            contactForm.querySelectorAll('.error-message').forEach((message) => message.remove());
-            fields.forEach((field) => {
-                field.style.borderColor = '';
-                if (!field.value.trim()) {
-                    showError(field, 'This field is required');
-                    isValid = false;
+            try {
+                const response = await fetch(web3FormsEndpoint, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { Accept: 'application/json' }
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || `Web3Forms returned ${response.status}`);
                 }
-            });
 
-            const email = contactForm.querySelector('input[type="email"]');
-            if (email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-                showError(email, 'Please enter a valid email address');
-                isValid = false;
-            }
-
-            if (isValid) {
-                alert('Form submitted successfully!');
-                contactForm.reset();
+                form.reset();
+                status.dataset.state = 'success';
+                status.textContent = 'Thank you. Your message has been sent.';
+            } catch (error) {
+                console.error('Web3Forms submission failed:', error);
+                status.dataset.state = 'error';
+                status.textContent = 'Your message could not be sent. Please try again.';
+            } finally {
+                if (submitButton) submitButton.disabled = false;
             }
         });
-    }
+    });
 });
-
-function showError(input, message) {
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'error-message';
-    errorDiv.style.color = '#ff0000';
-    errorDiv.style.fontSize = '14px';
-    errorDiv.style.marginTop = '5px';
-    errorDiv.textContent = message;
-    input.style.borderColor = '#ff0000';
-    input.parentNode.insertBefore(errorDiv, input.nextSibling);
-
-    input.addEventListener('input', () => {
-        errorDiv.remove();
-        input.style.borderColor = '';
-    }, { once: true });
-}
