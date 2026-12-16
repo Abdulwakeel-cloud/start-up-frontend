@@ -37,29 +37,16 @@ document.addEventListener('DOMContentLoaded', () => {
         carousel.style.backgroundImage = backgrounds[currentIndex];
     }
 
-    window.changeBackground = function changeBackground(direction) {
-        setBackground(currentIndex + direction);
-    };
-
     if (carousel) {
         setBackground(0);
 
-        document.querySelectorAll('.carosel i').forEach((arrow, index) => {
-            arrow.setAttribute('role', 'button');
-            arrow.setAttribute('tabindex', '0');
-            arrow.setAttribute('aria-label', index === 0 ? 'Previous slide' : 'Next slide');
-
-            arrow.addEventListener('click', () => {
-                changeBackground(index === 0 ? -1 : 1);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            backgrounds.forEach((background) => {
+                const image = new Image();
+                image.src = background.slice(5, -2);
             });
-
-            arrow.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    changeBackground(index === 0 ? -1 : 1);
-                }
-            });
-        });
+            window.setInterval(() => setBackground(currentIndex + 1), 5000);
+        }
     }
 
     function animateOnScroll() {
